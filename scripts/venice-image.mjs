@@ -5,14 +5,13 @@
  *   npm run image -- "a matte black kettlebell, soft studio light" --out public/img/kettlebell.webp
  *   npm run image -- --models
  *
- * The key is read from VENICE_API_KEY, or else from .env.local in the project root, which git ignores.
+ * The key is read from VENICE_API_KEY, or else from .env in the project root, which git ignores.
  */
-import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, extname, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+import { VENICE_BASE_URL, veniceKey } from './venice.mjs'
 
-const API = 'https://api.venice.ai/api/v1'
 const DEFAULT_MODEL = 'z-image-turbo'
 const FORMATS = ['webp', 'png', 'jpeg']
 
@@ -57,7 +56,7 @@ function int(values, name) {
 async function api(path, init = {}) {
   let response
   try {
-    response = await fetch(`${API}${path}`, { ...init, signal: AbortSignal.timeout(180_000) })
+    response = await fetch(`${VENICE_BASE_URL}${path}`, { ...init, signal: AbortSignal.timeout(180_000) })
   } catch (error) {
     fail(`could not reach api.venice.ai (${error.cause?.code ?? error.name}: ${error.message})`)
   }
@@ -216,11 +215,7 @@ async function main() {
   const stamp = new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-')
   const out = values.out ?? `design/venice-${stamp}.${values.format === 'jpeg' ? 'jpg' : values.format}`
 
-  if (!process.env.VENICE_API_KEY && existsSync('.env.local')) process.loadEnvFile('.env.local')
-  const key = process.env.VENICE_API_KEY
-  if (!key) {
-    fail('VENICE_API_KEY is not set. Put VENICE_API_KEY=<your key> in .env.local, or export it in your shell.')
-  }
+  const key = veniceKey()
 
   const model = (await imageModels()).find((candidate) => candidate.id === values.model)
   if (!model) fail(`unknown image model "${values.model}". Run: npm run image -- --models`)

@@ -29,28 +29,36 @@ npm run build    # productie-build in dist/
 
 In de dev-console laadt `__volt.getState().loadDemo()` tien weken voorbeelddata.
 
-## Afbeeldingen maken
+## Venice API
 
-`npm run image` maakt afbeeldingen met de [Venice API](https://docs.venice.ai) en bewaart ze als bestand.
+De scripts in `scripts/` praten met de [Venice API](https://docs.venice.ai): afbeeldingen maken en een
+chatmodel iets vragen. Venice is OpenAI-compatibel; `scripts/venice.mjs` maakt de client aan met het
+adres van Venice en de sleutel uit de omgeving.
 
-1. Maak een API-sleutel aan in je Venice-account en zet die in `.env.local` in de projectmap
-   (dat bestand wordt niet meegecommit):
+1. Maak een API-sleutel aan op https://venice.ai/settings/api (type *Inference Only*).
+2. Kopieer `.env.example` naar `.env` en vul de sleutel in. `.env` wordt niet meegecommit.
 
    ```
    VENICE_API_KEY=jouw-sleutel
    ```
 
-2. Maak een afbeelding:
+3. Controleer of het werkt:
+
+   ```bash
+   npm run chat                                    # korte testvraag aan GLM 5.2
+   npm run chat -- "Geef drie tips voor een goede deadlift"
+   ```
+
+4. Maak een afbeelding:
 
    ```bash
    npm run image -- "a matte black kettlebell, soft studio light, 3D render" --out public/img/kettlebell.webp
    ```
 
-3. Andere modellen, met prijs per afbeelding en de maten die ze aankunnen: `npm run image -- --models`.
-   Alle opties: `npm run image -- --help`.
+   Andere modellen, met prijs per afbeelding en de maten die ze aankunnen: `npm run image -- --models`.
+   Alle opties: `npm run image -- --help`. Zonder `--out` komt het resultaat in `design/`.
 
-Zonder `--out` komt het resultaat in `design/`. De sleutel hoort alleen op je eigen computer; de app zelf
-praat niet met Venice.
+De sleutel hoort alleen op je eigen computer; de app zelf praat niet met Venice.
 
 ## Op de iPhone zetten
 
@@ -70,7 +78,7 @@ praat niet met Venice.
 | `src/charts` | Grafieken (SVG + motion) |
 | `design/` | Ontwerpconcepten en het app-icoon (gegenereerd met ElevenLabs Image) |
 | `public/` | Iconen, 3D-illustraties, manifest, service worker |
-| `scripts/` | Afbeeldingen maken met de Venice API |
+| `scripts/` | Venice API: afbeeldingen maken en een chatmodel bevragen |
 
 De eerste dag van het meegeleverde schema volgt het schema van de sportschool; de overige dagen zijn
 een startpunt om zelf in te vullen.
