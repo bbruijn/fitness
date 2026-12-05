@@ -29,6 +29,29 @@ npm run build    # productie-build in dist/
 
 In de dev-console laadt `__volt.getState().loadDemo()` tien weken voorbeelddata.
 
+## Afbeeldingen maken
+
+`npm run image` maakt afbeeldingen met de [Venice API](https://docs.venice.ai) en bewaart ze als bestand.
+
+1. Maak een API-sleutel aan in je Venice-account en zet die in `.env.local` in de projectmap
+   (dat bestand wordt niet meegecommit):
+
+   ```
+   VENICE_API_KEY=jouw-sleutel
+   ```
+
+2. Maak een afbeelding:
+
+   ```bash
+   npm run image -- "a matte black kettlebell, soft studio light, 3D render" --out public/img/kettlebell.webp
+   ```
+
+3. Andere modellen, met prijs per afbeelding en de maten die ze aankunnen: `npm run image -- --models`.
+   Alle opties: `npm run image -- --help`.
+
+Zonder `--out` komt het resultaat in `design/`. De sleutel hoort alleen op je eigen computer; de app zelf
+praat niet met Venice.
+
 ## Op de iPhone zetten
 
 1. Zet de inhoud van `dist/` op een https-adres (elke statische host werkt; de build gebruikt
@@ -47,6 +70,7 @@ In de dev-console laadt `__volt.getState().loadDemo()` tien weken voorbeelddata.
 | `src/charts` | Grafieken (SVG + motion) |
 | `design/` | Ontwerpconcepten en het app-icoon (gegenereerd met ElevenLabs Image) |
 | `public/` | Iconen, 3D-illustraties, manifest, service worker |
+| `scripts/` | Afbeeldingen maken met de Venice API |
 
 De eerste dag van het meegeleverde schema volgt het schema van de sportschool; de overige dagen zijn
 een startpunt om zelf in te vullen.
